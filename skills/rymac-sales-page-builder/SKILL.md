@@ -34,7 +34,7 @@ Every page is the same skeleton:
 7. FAQ           kill the last objections. Warm. Each answer nudges back to the CTA.
                  ALSO your best SEO/AEO surface: keyword-as-question titles,
                  answer-first sentences, FAQPage schema, varied-anchor internal links.
-8. FINAL CTA     "that's the whole page, what's the move?" two-path close + the refrain.
+8. FINAL CTA     "that's the page, what's the move?" two-path close + the refrain.
 9. FOOTER        the foundation: socials (real human), legal (Terms/Privacy/Disclaimer),
                  contact, parent-company copyright. All outbound links open a NEW tab.
 ```
@@ -72,7 +72,7 @@ Copy this checklist and tick it off. Note: you build the highest-leverage pieces
 - [ ] 3. **The hero**, built to its job. Skill: `rymac-paid-traffic-landing-page` for the fold rules.
 - [ ] 4. **The PAS engine** - the section right after the hero that makes them NEED it. Pick its form (letter / calculator / free demo) to fit the offer. This is the section people skip; it is the one that converts.
 - [ ] 5. **Everything below**, in the natural progression (mechanism -> value stack -> proof -> pricing -> FAQ -> final CTA).
-- [ ] 6. **Structure first, copy sweep last.** Build the whole skeleton with placeholder copy, get it seen and approved, THEN do one top-to-bottom copy pass. See "How to work" below.
+- [ ] 6. **Structure first, copy sweep last.** Build the skeleton with placeholder copy, get it seen and approved, THEN do one top-to-bottom copy pass. See "How to work" below.
 - [ ] 7. **The craft floor.** Run every line of the craft-floor checklist below and screenshot the result before you call the page done. A page with a perfect spine and system fonts still reads as cheap, and the reader prices the offer off the page.
 
 ## The hero's job (decide this in step 2)
@@ -86,7 +86,7 @@ When in doubt on cold traffic, earn the scroll. A cold reader will not buy from 
 
 ## The craft floor (a page does not ship until every line passes)
 
-Structure and copy are not the whole job. A page can have a great headline, a
+Structure and copy are only part of the job. A page can have a great headline, a
 great PAS letter and every correct element and still read as a free template.
 That is a **craft** failure, not a copy failure, and it kills trust before a
 word is read: a $10,000 offer on a $200 page is not believable.
@@ -103,7 +103,7 @@ and the first dispatchzap.com build (reads cheap) with near-identical structure.
 - [ ] **2. The headline gets a treatment, not just a size.** Split it: the
       setup in the base ink, the payload words in the brand gradient or accent.
       "Your CRM isn't **Software.** It's a **Landlord.**" carries a spectrum
-      gradient on 2 words. One flat accent colour on the whole second line is
+      gradient on 2 words. One flat accent colour on the second line is
       the budget version of the same idea.
 - [ ] **3. The background is never one flat fill.** 2 or 3 ambient radial
       glows, off-axis, low opacity, in brand hues. A single hex across 100vh
@@ -116,7 +116,7 @@ and the first dispatchzap.com build (reads cheap) with near-identical structure.
       social preview, a Lighthouse run or a fast scroller can catch an empty
       box, the animation is a bug. **Test it: screenshot the page headless at
       0ms and look at what you get.**
-- [ ] **5. Bold whole sentences or nothing.** Partial bold inside body copy is
+- [ ] **5. Bold a sentence from first word to last, or nothing.** Partial bold inside body copy is
       the most common self-inflicted readability wound: every bold run forces
       the eye to re-enter the sentence, so a paragraph with 3 bolded fragments
       reads slower than one with none. It works on a **single short line** (a
@@ -170,7 +170,7 @@ If a companion skill is not installed (e.g. a Skool member using this standalone
 ## The build board (publish it, keep it current)
 
 At the START of every build, publish an Artifact (load artifact-design
-first) that is the living plan for the whole machine, and republish it to
+first) that is the living plan for the machine, and republish it to
 the same URL as things complete. Ryan runs off this board. It contains:
 
 1. **The full-machine checklist**, every element with its owner:

@@ -22,7 +22,7 @@ Fans out 4 research subagents at once: verbatim pain quotes from where the niche
 
 Copy this entire `rymac-niche-research` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-niche-research/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-niche-research\`
 - **One project only:** `<your-project>/.claude/skills/rymac-niche-research/`

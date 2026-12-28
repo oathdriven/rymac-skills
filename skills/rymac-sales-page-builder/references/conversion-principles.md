@@ -1,6 +1,6 @@
 # Conversion principles
 
-Page-level rules that make the copy convert. For headline-specific mechanics (formulas, the five tests, CTA click-triggers) use the `rymac-headline-copywriting` skill; this file is the whole-page layer. When a line feels weak, run it against these.
+Page-level rules that make the copy convert. For headline-specific mechanics (formulas, the five tests, CTA click-triggers) use the `rymac-headline-copywriting` skill; this file is the page layer. When a line feels weak, run it against these.
 
 ## Contents
 - [The value equation (the master lens)](#value-equation)
@@ -28,12 +28,12 @@ A page that only agitates pain floats away; a page that only promises outcome is
 
 ## One villain
 - **One villain, named in the hero and echoed down the page.** A tool, a practice, an incumbent, or a feeling - never the reader's own failure. "the growth tax" / "the ABC-agency kid" / "the freeze." If the villain fades after the hero, the page loses its spine. Touch it in the PAS engine, the value stack, and the final CTA.
-- **One promise, carried the whole way.** The hero's promise is the pricing justification and the final-CTA payoff. Do not switch promises mid-page.
+- **One promise, carried to the end.** The hero's promise is the pricing justification and the final-CTA payoff. Do not switch promises mid-page.
 - **One refrain** - the 5-word version of the promise ("until the calls stop being scary," "take title," "let me cook, you eat"). Seed it near the top and close on it. Bookending makes it stick.
 - **Never shame the reader.** Name the villain and the pain, but frame the escape, never force a confession. "Practice without the judgment" sells; "the call you keep avoiding" makes them admit they are avoiding, and people do not buy from a page that just made them feel small. The reader is the hero; the villain is the tool/practice/feeling.
 
 ## Readability
-Write at a **5th-to-8th grade reading level**. Short sentences. Plain words over clever ones. A confused reader does not buy, and clever costs comprehension. Sweep every draft through the free Hemingway app (hemingwayapp.com) and cut until it reads clean. This applies to the whole page, headline to FAQ.
+Write at a **5th-to-8th grade reading level**. Short sentences. Plain words over clever ones. A confused reader does not buy, and clever costs comprehension. Sweep every draft through the free Hemingway app (hemingwayapp.com) and cut until it reads clean. This applies to the page, headline to FAQ.
 
 ## Micro-yes
 Momentum is built from small commitments. Each free thing (a calculator run, a report, a free call, a given-away framework) is a "yes" that makes the buy the next natural yes. Structure the page so the reader keeps agreeing before they are ever asked to pay. Giving away real value is not a leak; it is the ladder.

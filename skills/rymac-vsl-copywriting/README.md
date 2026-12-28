@@ -1,6 +1,6 @@
 # rymac-vsl-copywriting
 
-> Writes video sales letter scripts in the house slide-per-sentence format — one thought per slide, on-screen text read verbatim — for anyone scripting a sales video or homepage fold video.
+> Writes video sales letter scripts in the house slide-per-sentence format (one thought per slide, on-screen text read verbatim) for anyone scripting a sales video or homepage fold video.
 
 A drop-in [Claude Code](https://docs.claude.com/en/docs/claude-code) skill from the **[RyMac Skills](../../README.md)** pack.
 
@@ -23,12 +23,12 @@ Ask naturally and Claude loads it automatically. It triggers on things like:
 
 Copy this entire `rymac-vsl-copywriting` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-vsl-copywriting/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-vsl-copywriting\`
 - **One project only:** `<your-project>/.claude/skills/rymac-vsl-copywriting/`
 
-Then restart Claude Code (or start a new session). Confirm it shows up in your skills list. That's it — no config, no dependencies.
+Then restart Claude Code (or start a new session). Confirm it shows up in your skills list. There is no config, no dependencies.
 
 ## Try it
 
@@ -38,10 +38,10 @@ Claude will draft the hook options, build the beat spine, and hand back a slide-
 
 ## What's inside
 
-- `SKILL.md` — the instructions Claude loads
-- `references/vsl-beat-structures.md` — the narrative playbook: guru beat sequences, the 8-beat template, 10 hook patterns, mechanism/enemy theory, 12 failure modes
-- `references/slide-pacing.md` — the mechanics with numbers: reading speed, words-per-slide, duration math, the pause/hold playbook
-- `references/house-models.md` — the Sierra-6 fold video decomposed, the Allodra beat map, and the all-brand guardrails
+- `SKILL.md`: the instructions Claude loads
+- `references/vsl-beat-structures.md`: the narrative playbook: guru beat sequences, the 8-beat template, 10 hook patterns, mechanism/enemy theory, 12 failure modes
+- `references/slide-pacing.md`: the mechanics with numbers: reading speed, words-per-slide, duration math, the pause/hold playbook
+- `references/house-models.md`: the Sierra-6 fold video decomposed, the Allodra beat map, and the all-brand guardrails
 
 ## Pairs well with
 

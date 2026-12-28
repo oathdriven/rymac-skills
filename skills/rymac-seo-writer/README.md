@@ -1,12 +1,12 @@
 # rymac-seo-writer
 
-> Writes keyword-optimized blog posts for any business or niche — researches the keyword, writes the full article, and formats it ready to publish.
+> Writes keyword-optimized blog posts for any business or niche. It researches the keyword, writes the full article, and formats it ready to publish.
 
 A drop-in [Claude Code](https://docs.claude.com/en/docs/claude-code) skill from the **[RyMac Skills](../../README.md)** pack.
 
 ## What it does
 
-Writes real blog posts that rank, not keyword-stuffed filler. It researches what people in your niche actually search for, presents keyword options with intent and competition, drafts an outline for your approval, then writes an 800–1,500 word article with proper structure, a meta title and description, internal-link suggestions, and image alt-text notes. It writes like a knowledgeable friend at a grade 3–5 reading level and skips the AI-slop openers.
+Writes real blog posts that rank, not keyword-stuffed filler. It researches what people in your niche actually search for, presents keyword options with intent and competition, drafts an outline for your approval, then writes an 800 to 1,500 word article with proper structure, a meta title and description, internal-link suggestions, and image alt-text notes. It writes like a knowledgeable friend at a grade 3 to 5 reading level and skips the AI-slop openers.
 
 ## When it fires
 
@@ -23,12 +23,12 @@ Ask naturally and Claude loads it automatically. It triggers on things like:
 
 Copy this entire `rymac-seo-writer` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-seo-writer/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-seo-writer\`
 - **One project only:** `<your-project>/.claude/skills/rymac-seo-writer/`
 
-Then restart Claude Code (or start a new session). Confirm it shows up in your skills list. That's it — no config, no dependencies.
+Then restart Claude Code (or start a new session). Confirm it shows up in your skills list. There is no config, no dependencies.
 
 ## Try it
 
@@ -38,7 +38,7 @@ Claude will research keywords, present options, build an outline for approval, t
 
 ## What's inside
 
-- `SKILL.md` — the instructions Claude loads
+- `SKILL.md`: the instructions Claude loads
 
 ## Pairs well with
 

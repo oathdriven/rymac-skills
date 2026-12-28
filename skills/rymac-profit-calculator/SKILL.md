@@ -65,7 +65,7 @@ mix two leaks in one widget; it halves the punch of both.
 **The output is THEIR math, not our claim.** The calculator takes the
 prospect's own numbers, applies honest constants with named sources, and
 shows the cost of their current leak. Never inflate: one dishonest constant
-next to their real numbers poisons the whole page.
+next to their real numbers poisons the page.
 
 ## Construction method
 

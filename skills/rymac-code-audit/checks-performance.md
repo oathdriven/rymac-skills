@@ -21,7 +21,7 @@ Site speed and Core Web Vitals for React/Vite/Tailwind/GSAP sites, Next.js, and 
 
 ---
 
-## 0. Core Web Vitals — the targets everything maps to
+## 0. Core Web Vitals: the targets everything maps to
 
 Measured at the **75th percentile** of real users. A metric passes only if ≥75% of page views are "good."
 
@@ -31,7 +31,7 @@ Measured at the **75th percentile** of real users. A metric passes only if ≥75
 | **INP** (Interaction to Next Paint) | **≤ 200 ms** | ≤ 500 ms | > 500 ms | worst-case latency across **all** interactions |
 | **CLS** (Cumulative Layout Shift) | **≤ 0.1** | ≤ 0.25 | > 0.25 | unexpected layout movement |
 
-**INP officially replaced FID in March 2024** — it measures every click/tap/keypress end-to-end, so it is far stricter. Any audit still citing FID is outdated. Diagnostics: **TTFB** (< 800 ms), **FCP**, **TBT** (< 200 ms, lab proxy for INP).
+**INP officially replaced FID in March 2024**. It measures every click/tap/keypress end-to-end, so it is far stricter. Any audit still citing FID is outdated. Diagnostics: **TTFB** (< 800 ms), **FCP**, **TBT** (< 200 ms, lab proxy for INP).
 
 What hurts each:
 - **LCP** ← slow TTFB, render-blocking CSS/JS, unoptimized/huge hero image, lazy-loaded LCP image, late webfonts.
@@ -58,7 +58,7 @@ What hurts each:
 - **Why:** Largest bytes + #1 CLS cause when unsized.
 - **Spot:**
   - Missing dimensions → CLS: `<img` without `width=`/`height=` (or CSS `aspect-ratio`); same for `<video>`/`<iframe>`.
-  - Legacy formats: `.jpg`/`.png` in `<img src>`/CSS/`/public` — flag any image > ~200 KB, especially heroes. AVIF ~50% smaller than JPEG; WebP ~25–35%.
+  - Legacy formats: `.jpg`/`.png` in `<img src>`/CSS/`/public`. Flag any image > ~200 KB, especially heroes. AVIF ~50% smaller than JPEG; WebP ~25 to 35%.
   - No responsive `srcset`/`sizes`.
   - **LCP image lazy-loaded or de-prioritized**: hero `loading="lazy"` or missing `fetchpriority="high"`.
   - Nothing lazy below the fold.
@@ -71,7 +71,7 @@ What hurts each:
 - **Fix:** Self-host (or `next/font`), `font-display: swap`, preload the one critical font (`crossorigin`), subset, and set a metric-matched fallback (`size-adjust`) to minimize swap shift.
 
 ## 5. Third-party scripts `[HIGH]` (top INP killer)
-- **Why:** Analytics, tag managers, chat, embeds run on the main thread — the leading cause of poor INP.
+- **Why:** Analytics, tag managers, chat, embeds run on the main thread and are the leading cause of poor INP.
 - **Spot:** `googletagmanager.com`, `google-analytics`, `gtag(`, `connect.facebook.net`, `hotjar`, `clarity.ms`, `intercom`, `drift`, `segment`, `mixpanel`, YouTube/Vimeo `<iframe>`, Calendly/Typeform embeds; third-party `<script>` without `async`/`defer`; heavy embeds loaded on page load; duplicate analytics.
 - **Fix:** `async`/`defer`; load non-essential on idle (`requestIdleCallback`). **Facades** for heavy embeds (poster/"Load chat" button → real widget on click, e.g. `lite-youtube-embed`). Consider **Partytown** (run analytics in a web worker). Next.js `next/script` with `strategy="lazyOnload"`/`"afterInteractive"`. Delete unused tags.
 
@@ -88,7 +88,7 @@ What hurts each:
 
 ## 7. Caching & delivery `[MED/HIGH]` (repeat visits + TTFB)
 - **Spot (headers + host config):** hashed assets served without `Cache-Control: public, max-age=31536000, immutable` (check `netlify.toml`/`vercel.json`/`_headers`/nginx/CDN); no Brotli/gzip (`Content-Encoding`); HTML with a too-long cache; no CDN; HTTP/1.1 only.
-- **Fix:** Immutable long cache for hashed assets, short/revalidated for HTML, Brotli+gzip, CDN, HTTP/2 or HTTP/3. On Vercel/Netlify most is default — verify it wasn't overridden.
+- **Fix:** Immutable long cache for hashed assets, short/revalidated for HTML, Brotli+gzip, CDN, HTTP/2 or HTTP/3. On Vercel/Netlify most is default, so verify it wasn't overridden.
 
 ## 8. Network / request waterfall `[MED]`
 - **Spot:** no `preconnect`/`dns-prefetch` to required origins; no `preload` for the hero image / key font; long request chains (font←CSS←CSS; JS→config→data); many small unbundled assets; un-preconnected image CDN.
@@ -96,17 +96,17 @@ What hurts each:
 
 ## 9. CSS `[MED]`
 - **Spot:**
-  - **Tailwind purge misconfig:** v3 `content: []` empty/too narrow/too broad. In v4 (Vite plugin, module-graph scan) **runtime-built class strings** (`` `text-${color}-500` ``) aren't detected — grep for dynamic class construction; safelist or avoid.
-  - Large hand-written CSS, unused legacy stylesheets, whole UI-kit CSS barely used.
+  - **Tailwind purge misconfig:** v3 `content: []` empty/too narrow/too broad. In v4 (Vite plugin, module-graph scan) **runtime-built class strings** (`` `text-${color}-500` ``) aren't detected. Grep for dynamic class construction; safelist or avoid.
+  - Large hand-written CSS, unused legacy stylesheets, UI-kit CSS barely used.
   - `@import` chains; big unused `@keyframes`.
 - **Fix:** Correct `content` globs (v3) / rely on the Vite plugin (v4); avoid runtime class strings; remove dead stylesheets; DevTools Coverage to quantify unused CSS.
 
 ## 10. React-specific `[MED]`
-- **Spot:** `useEffect` data waterfalls (one fetch triggers the next); unstable props to memoized children (inline `{}`/`[]`/`() =>`, unmemoized context values); expensive render computations without `useMemo`; big lists without virtualization; large client components importing heavy libs on every page; un-debounced high-frequency handlers. (React 19 + React Compiler may auto-memoize — check before recommending manual memo.)
+- **Spot:** `useEffect` data waterfalls (one fetch triggers the next); unstable props to memoized children (inline `{}`/`[]`/`() =>`, unmemoized context values); expensive render computations without `useMemo`; big lists without virtualization; large client components importing heavy libs on every page; un-debounced high-frequency handlers. (React 19 + React Compiler may auto-memoize, so check before recommending manual memo.)
 - **Fix:** Parallelize/collocate fetching (loader/RSC), `useMemo`/`useCallback` for memoized-child props, `React.memo` on hot components, virtualize long lists, lazy-load heavy components, debounce input handlers, yield long tasks (`scheduler.yield()`).
 
 ## 11. Next.js-specific `[MED/HIGH]`
-- **Spot:** `"use client"` on components that don't need interactivity (drags the subtree to the client — push it to leaves); client-side `useEffect`+`fetch` where a Server Component would do; not using `next/image`/`next/font`/`next/script`; `force-dynamic`/`cookies()`/`no-store` on pages that could be static/ISR (slow TTFB); large `getServerSideProps`; missing `loading.js`/Suspense streaming.
+- **Spot:** `"use client"` on components that don't need interactivity (drags the subtree to the client, so push it to leaves); client-side `useEffect`+`fetch` where a Server Component would do; not using `next/image`/`next/font`/`next/script`; `force-dynamic`/`cookies()`/`no-store` on pages that could be static/ISR (slow TTFB); large `getServerSideProps`; missing `loading.js`/Suspense streaming.
 - **Fix:** Default to Server Components; isolate interactivity in small client components; use `next/image`/`next/font`/`next/script`; make marketing pages static or ISR (`export const revalidate`); stream slow data; SSR only when truly per-request.
 
 ## 12. Build-config red flags `[MED]`
@@ -114,12 +114,12 @@ What hurts each:
 - **Fix:** Disable prod source maps (or restrict to error-tracker upload), ensure production + minification, strip console/debugger (`esbuild.drop`/Terser `drop_console`), pre-compress, verify tree-shaking.
 
 ## 13. Measurement tools
-- **Lighthouse** (`npx lighthouse <url>`): lab, mobile throttled — good for CI. Lab TBT ≠ field INP.
-- **PageSpeed Insights** (pagespeed.web.dev): shows **field** CrUX (real 75th-percentile CWV) + lab. Field is what Google ranks on — best single "are we passing" check.
+- **Lighthouse** (`npx lighthouse <url>`): lab, mobile throttled, which is good for CI. Lab TBT ≠ field INP.
+- **PageSpeed Insights** (pagespeed.web.dev): shows **field** CrUX (real 75th-percentile CWV) + lab. Field is what Google ranks on, so this is the best single "are we passing" check.
 - **Chrome DevTools:** Performance (long tasks, layout shifts, INP), Network (waterfall, sizes, headers/compression), Coverage (unused CSS/JS), Web Vitals overlay.
 - **WebPageTest:** filmstrip, waterfall, TTFB breakdown, multi-location.
 - **Bundle analyzers:** `rollup-plugin-visualizer` (Vite), `@next/bundle-analyzer` (Next).
-- All run fine on Windows/PowerShell. Always test with **mobile throttling** — a fast dev machine masks mobile problems.
+- All run fine on Windows/PowerShell. Always test with **mobile throttling**, because a fast dev machine masks mobile problems.
 
 ## 14. Grep cheat-sheet
 ```
@@ -158,4 +158,4 @@ console\.log|debugger   (in shipped bundle)
 content: \[\]   or  `text-${...}`   (dynamic class construction)
 ```
 
-**Sources:** [Core Web Vitals & INP replacing FID — Google Search Central](https://developers.google.com/search/docs/appearance/core-web-vitals) · [How to optimize INP — web.dev](https://web.dev/explore/how-to-optimize-inp) · [Fetch Priority — web.dev](https://web.dev/articles/fetch-priority) · [Reduce third-party impact / Partytown — DebugBear](https://www.debugbear.com/blog/reduce-the-impact-of-third-party-code) · [Web Almanac 2025 Performance — HTTP Archive](https://almanac.httparchive.org/en/2025/performance)
+**Sources:** [Core Web Vitals & INP replacing FID (Google Search Central)](https://developers.google.com/search/docs/appearance/core-web-vitals) · [How to optimize INP (web.dev)](https://web.dev/explore/how-to-optimize-inp) · [Fetch Priority (web.dev)](https://web.dev/articles/fetch-priority) · [Reduce third-party impact / Partytown (DebugBear)](https://www.debugbear.com/blog/reduce-the-impact-of-third-party-code) · [Web Almanac 2025 Performance (HTTP Archive)](https://almanac.httparchive.org/en/2025/performance)

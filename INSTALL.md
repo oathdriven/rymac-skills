@@ -8,7 +8,7 @@ manager, no build step, no API keys.
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and working.
 
-That's it. Some individual skills use tools Claude Code already has (web search,
+Some individual skills use tools Claude Code already has (web search,
 file writing); none require anything you install separately.
 
 ## Where skills live
@@ -36,7 +36,7 @@ Inside that `skills/` folder, each skill is its own subfolder containing a
 
 ## Install the entire pack
 
-All 14 skills come in 1 zip. Inside the zip, the 14 skill folders sit at the top,
+The skills come in 1 zip. Inside the zip, the skill folders sit at the top,
 next to 3 loose files (INSTALL.md, LICENSE, README.md).
 
 The zip: https://filesnfolders.com/downloads/rymac-skills-complete-0c8d5a53.zip

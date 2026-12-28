@@ -1,6 +1,6 @@
 # rymac-profit-calculator
 
-> Builds the "run YOUR numbers" calculator for any sales page: the prospect enters their own numbers, honest cited constants do the math, and the page shows them what their leak costs — because nobody argues with their own math.
+> Builds the "run YOUR numbers" calculator for any sales page: the prospect enters their own numbers, honest cited constants do the math, and the page shows them what their leak costs, because nobody argues with their own math.
 
 A drop-in [Claude Code](https://docs.claude.com/en/docs/claude-code) skill from the **[RyMac Skills](../../README.md)** pack.
 
@@ -21,7 +21,7 @@ Builds an interactive on-page calculator around the one leak bleeding your prosp
 
 Copy this entire `rymac-profit-calculator` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-profit-calculator/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-profit-calculator\`
 - **One project only:** `<your-project>/.claude/skills/rymac-profit-calculator/`

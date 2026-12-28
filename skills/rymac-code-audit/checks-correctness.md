@@ -24,7 +24,7 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 ## 1. JavaScript / TypeScript Correctness
 
 ### 1.1 Floating / unhandled promises `[HIGH]`
-- **Why:** An uncaught rejection becomes `unhandledRejection` — can crash Node, silently drops errors and leaves state half-updated in the browser.
+- **Why:** An uncaught rejection becomes `unhandledRejection`. It can crash Node, silently drops errors and leaves state half-updated in the browser.
 - **Spot:** `rg -n "\.then\(" ` with no `.catch`; async calls used as bare statements (`rg -n "^\s*(fetch|axios|api|supabase|db)\."`); async funcs called without `await`. ESLint `@typescript-eslint/no-floating-promises`.
 - **Fix:** `await` inside try/catch, attach `.catch()`, or `void promise` when fire-and-forget is intentional.
 
@@ -51,14 +51,14 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 ### 1.6 Optional-chaining gaps `[MED]`
 - **Why:** `a?.b.c` guards only `b`; `.c` still throws. Precedence traps mixing `?.` with `??`/arithmetic.
 - **Spot:** `rg -n "\?\.\w+\.\w+"` (chain that stops guarding).
-- **Fix:** Guard the whole chain `a?.b?.c`; parenthesize mixed `??`/`||`/math.
+- **Fix:** Guard the chain `a?.b?.c`; parenthesize mixed `??`/`||`/math.
 
 ### 1.7 Off-by-one / array bounds `[MED]`
 - **Spot:** `rg -n "<= .*\.length"`; `rg -n "\[\s*\w+\s*-\s*1\s*\]"`; `rg -n "\[i\+1\]"`.
 - **Fix:** `< length`, guard boundary indices, prefer `.at(-1)` for the last element.
 
 ### 1.8 Empty / swallowing catch blocks `[HIGH]`
-- **Why:** `catch(e){}` hides real failures — silent data loss, undebuggable.
+- **Why:** `catch(e){}` hides real failures, so you get silent data loss you cannot debug.
 - **Spot:** `rg -n "catch\s*\([^)]*\)\s*\{\s*\}"`; `.catch(() => {})`; comment-only catches.
 - **Fix:** Log with context, surface an error state, or rethrow. Never leave empty.
 
@@ -180,12 +180,12 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 ## 5. Error Handling & Resilience
 
 ### 5.1 No React error boundaries `[HIGH]`
-- **Why:** One render throw unmounts the whole tree → white screen, no recovery.
+- **Why:** One render throw unmounts the tree → white screen, no recovery.
 - **Spot:** `rg -rn "componentDidCatch|getDerivedStateFromError|ErrorBoundary"` absent; no `error.tsx`/`global-error.tsx` in a Next.js `app/`.
 - **Fix:** Error boundaries around routes/sections (react-error-boundary / Next.js `error.tsx`) with a reset.
 
 ### 5.2 Unhandled fetch/network errors `[HIGH]`
-- **Why:** `fetch` does **not** reject on 4xx/5xx — only on network failure. Ignoring `res.ok` treats an error page as data.
+- **Why:** `fetch` does **not** reject on 4xx/5xx. It rejects only on network failure. Ignoring `res.ok` treats an error page as data.
 - **Spot:** `rg -n "await fetch\("` then check for `if (!res.ok)`; `.json()` called unconditionally; no try/catch.
 - **Fix:** Check `res.ok`, branch/throw on failure, handle timeouts (`AbortController`).
 
@@ -211,7 +211,7 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 
 ### 6.3 Commented-out code `[LOW]`
 - **Spot:** `rg -n "^\s*//\s*(const|let|function|return|import|if|<)"`.
-- **Fix:** Delete — git preserves history.
+- **Fix:** Delete that code, because git preserves history.
 
 ### 6.4 TODO / FIXME / HACK markers `[LOW]`
 - **Spot:** `rg -n "TODO|FIXME|HACK|XXX|@deprecated"`.
@@ -225,7 +225,7 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 
 ## 7. Environment & Config
 
-### 7.1 Hardcoded secrets / API keys in client code `[HIGH — also security]`
+### 7.1 Hardcoded secrets / API keys in client code `[HIGH (also security)]`
 - **Why:** Anything in front-end JS ships to the browser and is public. Only `VITE_`/`NEXT_PUBLIC_` vars are meant to be public; a *secret* under those prefixes is exposed in the bundle.
 - **Spot:** `rg -ni "api[_-]?key|secret|token|password|bearer|private[_-]?key" --glob '!*.md'`; `rg -n "sk-[A-Za-z0-9]|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}"`; secrets under `NEXT_PUBLIC_`/`VITE_`; grep the built bundle `rg -n "sk-|secret" dist/`.
 - **Fix:** Move secrets server-side; rotate any exposed key immediately; client holds only truly-public keys.
@@ -313,7 +313,7 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 - **Spot:** W3C validator; framework build errors.
 - **Fix:** Validate; self-close void elements in JSX.
 
-### 10.5 `target="_blank"` without `rel="noopener"` `[MED — security]`
+### 10.5 `target="_blank"` without `rel="noopener"` `[MED for security]`
 - **Why:** Opened page can hijack the tab via `window.opener` (reverse tabnabbing).
 - **Spot:** `rg -n "target=\"_blank\""` without `rel=` containing `noopener`.
 - **Fix:** Add `rel="noopener noreferrer"`.
@@ -347,12 +347,12 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 ## 12. Build, Lint & Test Hygiene
 
 ### 12.1 No linter / not enforced `[HIGH]`
-- **Why:** Most of §1–2 is auto-detectable by ESLint; without it, they ship.
+- **Why:** Most of §1 to 2 is auto-detectable by ESLint; without it, they ship.
 - **Spot:** no `.eslintrc*`/`eslint.config.*`; missing `react-hooks` + `jsx-a11y` + `@typescript-eslint`; no `lint` script; CI doesn't run it.
 - **Fix:** Add ESLint with those plugins; run in CI as a blocking check.
 
 ### 12.2 No type-check in CI `[HIGH]`
-- **Why:** Vite/Next often don't type-check — TS errors ship unless `tsc --noEmit` runs.
+- **Why:** Vite/Next often don't type-check, so TS errors ship unless `tsc --noEmit` runs.
 - **Spot:** no `typecheck` script; `next build` with `typescript.ignoreBuildErrors: true`.
 - **Fix:** Add `tsc --noEmit` to CI; never `ignoreBuildErrors`/`eslint.ignoreDuringBuilds`.
 
@@ -370,7 +370,7 @@ Bugs now and things likely to break later, for React/Vite/Tailwind/GSAP sites, N
 
 ---
 
-## 13. Security Basics (light touch — a deep security pass is separate)
+## 13. Security Basics (light touch, because a deep security pass is separate)
 
 ### 13.1 `dangerouslySetInnerHTML` / `innerHTML` with untrusted data → XSS `[HIGH]`
 - **Spot:** `rg -n "dangerouslySetInnerHTML|\.innerHTML\s*=|insertAdjacentHTML|document\.write"`.

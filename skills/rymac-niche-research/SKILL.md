@@ -163,7 +163,7 @@ Deliver in this order:
 2. **The lead pool.** Estimated count of target businesses, with the sizing
    method stated. Threshold: tens of thousands is ideal (plenty for cold
    outreach at scale); flag it loudly if the pool is under ~5,000 because a
-   thin pool caps the whole model regardless of pain.
+   thin pool caps the model regardless of pain.
 3. **The money math.** A short table readable in ten seconds:
 
    | | Bottom quartile | Median | Top quartile |
@@ -294,7 +294,7 @@ Deliver in this order:
      against the money zone for persistence, channels and message variants
      against the awareness ladder for message.
    - **Their own words for it** is a verbatim quote from agent 1 mapped onto
-     the standard it breaks. This mapping is the point of the whole section.
+     the standard it breaks. This mapping is the point of the section.
      The niche never says "we have a speed-to-lead problem." They say
      *"leads suck, they never answer when I call the next day."* That is a
      speed break, and next day is past 40 hours, the far end of the curve,
@@ -509,7 +509,7 @@ to re-explain the niche, the pain, the margins, or the price.
    MODELED label with visible arithmetic. These numbers get said to owners
    who know their own P&L cold, and one invented figure ends the call.
 8. Ranges over point estimates, always. Top quartile, median, bottom
-   quartile, then the average. A single number hides the whole decision.
+   quartile, then the average. A single number hides the decision.
 9. Gross margin for the ROI math, net margin for the affordability math.
    Never substitute one for the other.
 10. Affordability is judged against the median operator in the niche, never
@@ -535,4 +535,4 @@ to re-explain the niche, the pain, the margins, or the price.
     conclusion turns a proof into a pitch and loses the reader.
 17. Quote the mechanism's stats from its reference file exactly. A prospect
     can look up the same studies, so a misquoted figure or a decay curve
-    invented mid-research burns the credibility the whole mechanism rests on.
+    invented mid-research burns the credibility the mechanism rests on.

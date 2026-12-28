@@ -21,7 +21,7 @@ Designs and builds the call-conversion plumbing as four separable mechanisms ins
 
 Copy this entire `rymac-call-funnel` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-call-funnel/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-call-funnel\`
 - **One project only:** `<your-project>/.claude/skills/rymac-call-funnel/`

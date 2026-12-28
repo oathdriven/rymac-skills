@@ -1,4 +1,4 @@
-# The 3 Laws of Landed Jobs — the default mechanism
+# The 3 Laws of Landed Jobs: the default mechanism
 
 This is RyMac's mechanism, published openly. Use it as-is, or replace it
 with your own by writing `references/my-mechanism.md` in the same shape.
@@ -11,13 +11,13 @@ complaints; with one, it produces a quantified gap you can price.
 **Why these three.** Any business that takes inbound leads loses money in
 exactly three places: how fast they respond, how long they keep trying, and
 whether the message fits where the buyer is. Fix all three and the lead flow
-does not have to change for revenue to go up. That last point is the whole
+does not have to change for revenue to go up. That last point is the
 pitch: you are not selling more leads, you are selling the ones they already
 paid for.
 
 ---
 
-## Law 1 — Speed
+## Law 1: Speed
 
 **Headline:** The 5 Minutes That Change Everything
 **Standard:** reach a new lead in under 5 minutes.
@@ -48,7 +48,7 @@ for the job. Take an hour and you just paid to leave a voicemail.
 
 ---
 
-## Law 2 — Persistence
+## Law 2: Persistence
 
 **Headline:** 80% of Jobs Land on Follow-Up #6
 **Standard:** the money is in touches **5 to 12**.
@@ -79,7 +79,7 @@ standard. Never present the over-delivery number as the benchmark.
 
 ---
 
-## Law 3 — The Right Message
+## Law 3: The Right Message
 
 **Headline:** Your Customer's Journey Matters
 **Standard:** the message changes with every touch AND runs across more than

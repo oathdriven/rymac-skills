@@ -1,6 +1,6 @@
 # rymac-exit-pop
 
-> Builds the exit-intent popup that catches leaving visitors with a free asset the page never promised — desktop mouse-leave plus the mobile fast-scroll-up trigger, with proven timing constants.
+> Builds the exit-intent popup that catches leaving visitors with a free asset the page never promised. The popup uses desktop mouse-leave plus the mobile fast-scroll-up trigger, with proven timing constants.
 
 A drop-in [Claude Code](https://docs.claude.com/en/docs/claude-code) skill from the **[RyMac Skills](../../README.md)** pack.
 
@@ -21,7 +21,7 @@ Builds the full exit pop: the mini-sales-page card (pattern-interrupt eyebrow, a
 
 Copy this entire `rymac-exit-pop` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-exit-pop/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-exit-pop\`
 - **One project only:** `<your-project>/.claude/skills/rymac-exit-pop/`

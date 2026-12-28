@@ -41,7 +41,6 @@ own README with triggers and an example.
 | Skill | What it does |
 |---|---|
 | [rymac-vsl-copywriting](./skills/rymac-vsl-copywriting) | Video sales letter (VSL) scripts in a slide-per-sentence format, plus "invisible VSL" organic variants for YouTube. |
-| [rymac-ctc-video-script](./skills/rymac-ctc-video-script) | Bite-sized teaching / course video scripts in the same slide-per-sentence animation format (VO reads the on-screen text verbatim). |
 
 ### 📈 SEO & content
 | Skill | What it does |
@@ -70,7 +69,7 @@ own README with triggers and an example.
 ### Option A: grab 1 skill
 
 1. Download the zip: https://filesnfolders.com/downloads/rymac-skills-complete-0c8d5a53.zip
-2. Unzip the zip. The 14 skill folders sit at the top. Copy the single skill folder you want (e.g. `rymac-direct-sales-copy`).
+2. Unzip the zip. The skill folders sit at the top. Copy the single skill folder you want (e.g. `rymac-direct-sales-copy`).
 3. Drop it into your Claude Code skills directory:
    - **Global** (every project), recommended: `~/.claude/skills/`
      _(Windows: `C:\Users\<you>\.claude\skills\`)_
@@ -99,7 +98,7 @@ Copy-Item "$d\rymac-*" "$env:USERPROFILE\.claude\skills\" -Recurse -Force
 Remove-Item $d -Recurse -Force
 ```
 
-Restart Claude Code and check your skills list. All 14 should be there.
+Restart Claude Code and check your skills list. Every skill you copied should be there.
 
 > **Global vs. project scope:** global (`~/.claude/skills/`) makes a skill
 > available in every project on your machine. Project scope

@@ -2,7 +2,7 @@
 
 For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item: **why (for crawlers) → how to spot (grep signals) → fix → impact**. Greps assume ripgrep (`rg`).
 
-> **The mental model:** Googlebot crawls in two waves. Wave 1 reads the **raw HTML your server returns** — this gets you into the crawl queue and is what fast/AI/social pipelines rely on. Wave 2 renders JS in headless Chromium *later, when resources allow* (content took ~2× longer to index at depth 1, up to ~9× deeper). **Dec 2025 clarification:** pages returning a **non-200 status may skip JS rendering entirely.** So anything that only exists after JS runs is second-class. The whole checklist is essentially: *is the important stuff in the raw HTML, and is nothing blocking the crawler from reaching it?*
+> **The mental model:** Googlebot crawls in two waves. Wave 1 reads the **raw HTML your server returns**. This gets you into the crawl queue and is what fast/AI/social pipelines rely on. Wave 2 renders JS in headless Chromium *later, when resources allow* (content took ~2× longer to index at depth 1, up to ~9× deeper). **Dec 2025 clarification:** pages returning a **non-200 status may skip JS rendering entirely.** So anything that only exists after JS runs is second-class. The checklist is essentially: *is the important stuff in the raw HTML, and is nothing blocking the crawler from reaching it?*
 
 ## Contents
 1. Crawlability blockers
@@ -28,13 +28,13 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 ## 1. Crawlability Blockers (check first)
 
 ### 1.1 robots.txt over-blocking `[HIGH]`
-- **Why:** `Disallow: /` blocks the whole site. Blocking JS/CSS prevents Wave-2 rendering (Google must fetch `/assets/*.js` to render an SPA).
+- **Why:** `Disallow: /` blocks the site. Blocking JS/CSS prevents Wave-2 rendering (Google must fetch `/assets/*.js` to render an SPA).
 - **Spot:** read `public/robots.txt` (Vite/static), `app/robots.ts`/`robots.js` (Next). Grep `Disallow: /$`, `Disallow: /assets`, `Disallow: /_next`, `Disallow: *.js`. Watch for a default deploy robots shipping `Disallow: /`. Confirm the file returns 200 (not the SPA HTML fallback).
 - **Fix:** Permissive prod robots (`User-agent: *` / `Allow: /`) + a `Sitemap:` line. Never disallow `/_next/static/`, `/assets/`, JS/CSS. Next: `app/robots.ts` returning prod rules.
 
 ### 1.2 `noindex` left in from staging/boilerplate `[HIGH]`
-- **Why:** `<meta name="robots" content="noindex">` removes the page from the index even when crawlable — the #1 "why isn't my site indexed" cause.
-- **Spot:** grep whole repo incl. built `dist/` for `noindex`, `content="noindex`, `index: false`. Check `index.html`, layouts, `react-helmet`/`next/head`, Next `metadata` (`robots: { index:false }`), env-gated `if (!isProd) noindex`.
+- **Why:** `<meta name="robots" content="noindex">` removes the page from the index even when crawlable. This is the #1 "why isn't my site indexed" cause.
+- **Spot:** grep the repo incl. built `dist/` for `noindex`, `content="noindex`, `index: false`. Check `index.html`, layouts, `react-helmet`/`next/head`, Next `metadata` (`robots: { index:false }`), env-gated `if (!isProd) noindex`.
 - **Fix:** Remove from prod. If env-gated, verify the prod env var is actually set at build. Next preview: gate via `VERCEL_ENV !== 'production'`.
 
 ### 1.3 X-Robots-Tag HTTP header `[HIGH]` (easy to miss)
@@ -52,12 +52,12 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 ## 2. Client-Side Rendering Problems (the core SPA risk)
 
 ### 2.1 Empty initial HTML / content only in JS `[HIGH]`
-- **Why:** A stock Vite/CRA SPA ships `<div id="root"></div>` and nothing else — Wave 1 sees a blank page; content depends on the slower, rationed Wave 2. Marketing sites can be near-invisible, and totally invisible to AI answer engines and social scrapers (which mostly **don't** run JS).
-- **Spot:** open `dist/index.html`. If `<body>` is basically `<div id="root"></div>` + a module script, all content is client-rendered. `curl <url> | rg "<h1"` — if your headline isn't there, crawlers don't see it in Wave 1.
-- **Fix (ranked):** (a) **SSG/prerender** — best for marketing sites (`vite-react-ssg`, `vike`, post-build `react-snap`/Puppeteer). (b) **SSR** (Next.js/Remix) for dynamic content. (c) Dynamic rendering is now an explicit **legacy workaround** Google discourages — don't recommend for new builds.
+- **Why:** A stock Vite/CRA SPA ships `<div id="root"></div>` and nothing else, so Wave 1 sees a blank page; content depends on the slower, rationed Wave 2. Marketing sites can be near-invisible, and totally invisible to AI answer engines and social scrapers (which mostly **don't** run JS).
+- **Spot:** open `dist/index.html`. If `<body>` is basically `<div id="root"></div>` + a module script, all content is client-rendered. `curl <url> | rg "<h1"`. If your headline isn't there, crawlers don't see it in Wave 1.
+- **Fix (ranked):** (a) **SSG/prerender** is best for marketing sites (`vite-react-ssg`, `vike`, post-build `react-snap`/Puppeteer). (b) **SSR** (Next.js/Remix) for dynamic content. (c) Dynamic rendering is now an explicit **legacy workaround** Google discourages, so don't recommend for new builds.
 
 ### 2.2 Hash-based routing (`#/`) `[HIGH]`
-- **Why:** Everything after `#` is ignored — every route collapses to one indexable URL. The old `#!` scheme is deprecated.
+- **Why:** Everything after `#` is ignored, so every route collapses to one indexable URL. The old `#!` scheme is deprecated.
 - **Spot:** grep `HashRouter`, `createHashHistory`, `createHashRouter`, `#/` in hrefs.
 - **Fix:** `BrowserRouter`/History API (clean paths) + a server rewrite serving `index.html` for deep links, combined with prerender (2.1) so those paths have real content.
 
@@ -67,15 +67,15 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 - **Fix:** Critical content in server HTML and visible by default (animate *from* a visible state, or CSS that doesn't hide content when JS is absent). Fix hydration mismatches.
 
 ### 2.4 Interaction-gated primary content `[MED]`
-- **Why:** Content behind "Load more"/tabs/IntersectionObserver may not render — Googlebot doesn't scroll/click.
+- **Why:** Content behind "Load more"/tabs/IntersectionObserver may not render, because Googlebot doesn't scroll/click.
 - **Spot:** grep `IntersectionObserver`, `React.lazy` on above-fold sections, `onClick`-gated content fetches.
 - **Fix:** Server-render / include primary content in initial HTML; lazy-load only genuinely below-fold, non-critical media.
 
 ---
 
-## 3. XML Sitemaps `[MED–HIGH]`
+## 3. XML Sitemaps `[MED to HIGH]`
 - **Why:** Aids discovery (deep/orphaned pages, JS sites). Stale/invalid sitemaps waste crawl budget.
-- **Spot:** presence (`public/sitemap.xml`, `app/sitemap.ts`, `next-sitemap.config.js`); referenced in robots (`Sitemap: https://…`, absolute); valid XML, absolute HTTPS URLs, ≤50k URLs/50MB (else a sitemap index); fresh (all 200, no 404/redirect/noindex/localhost URLs — grep the sitemap for `localhost`/`http://`/dev domains); Next `app/sitemap.ts` or `next-sitemap` runs at build (`postbuild`).
+- **Spot:** presence (`public/sitemap.xml`, `app/sitemap.ts`, `next-sitemap.config.js`); referenced in robots (`Sitemap: https://…`, absolute); valid XML, absolute HTTPS URLs, ≤50k URLs/50MB (else a sitemap index); fresh (all 200, no 404/redirect/noindex/localhost URLs, so grep the sitemap for `localhost`/`http://`/dev domains); Next `app/sitemap.ts` or `next-sitemap` runs at build (`postbuild`).
 - **Fix:** Generate at build from the route manifest; only canonical, indexable, 200 URLs; reference (absolute) in robots.txt; submit in Search Console.
 
 ## 4. URL Structure & Canonicalization
@@ -87,7 +87,7 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 
 ### 4.2 Trailing-slash & www/protocol consistency `[MED]`
 - **Why:** `/about` vs `/about/`, `www` vs apex, `http` vs `https` served as separate 200s = duplicates + split signals; chains waste crawl budget.
-- **Spot:** check host/CDN config (`vercel.json` `cleanUrls`/`trailingSlash`, `next.config` `trailingSlash`, `netlify.toml`, `.htaccess`); `curl -IL` both variants — one should single-301 to the other; confirm `http→https` and `www→apex`.
+- **Spot:** check host/CDN config (`vercel.json` `cleanUrls`/`trailingSlash`, `next.config` `trailingSlash`, `netlify.toml`, `.htaccess`); `curl -IL` both variants. One should single-301 to the other; confirm `http→https` and `www→apex`.
 - **Fix:** One canonical form, single 301s, sitemap + internal links consistent.
 
 ### 4.3 Duplicate / param URLs `[MED]`
@@ -97,16 +97,16 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 ## 5. Per-Page Head Essentials
 - **Unique `<title>` `[HIGH]`:** SPA risk = same title every route (static in `index.html`). Confirm per-route (Helmet/metadata/`generateMetadata`) **and in raw HTML**. Next: `title.template` in root layout + per-page override.
 - **Meta description `[MED]`:** drives CTR; missing → auto-generated. Grep `name="description"`; unique per page.
-- **`<html lang>` `[MED]`:** grep `<html` — flag missing `lang`. Next: root layout `<html lang="en">`.
+- **`<html lang>` `[MED]`:** grep `<html` and flag missing `lang`. Next: root layout `<html lang="en">`.
 - **`<meta charset="utf-8">` `[MED]`:** first in `<head>`.
-- **`<meta name="viewport">` `[HIGH]`:** mobile-first — must be `width=device-width, initial-scale=1` (see checks-mobile.md).
+- **`<meta name="viewport">` `[HIGH]`:** mobile-first, so it must be `width=device-width, initial-scale=1` (see checks-mobile.md).
 
 ## 6. Social / Open Graph `[MED]`
-- **Why:** OG/Twitter tags control link previews (social, Slack, iMessage) and feed some AI surfaces. Scrapers **don't run JS** — JS-injected OG tags are invisible. Common SPA failure.
+- **Why:** OG/Twitter tags control link previews (social, Slack, iMessage) and feed some AI surfaces. Scrapers **don't run JS**, so JS-injected OG tags are invisible. Common SPA failure.
 - **Spot:** grep `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card`. Verify in **raw HTML** (view-source/curl), not Helmet-only. `og:image` = absolute HTTPS to an existing ~1200×630 image.
 - **Fix:** Emit server-side/prerendered per page. Next: `openGraph`/`twitter` in metadata (+ `opengraph-image` file). For Vite SPAs this is a strong reason to prerender.
 
-## 7. Structured Data / JSON-LD `[MED — HIGH for rich results]`
+## 7. Structured Data / JSON-LD `[MED (HIGH for rich results)]`
 - **Why:** Helps Google understand entities, unlocks rich results, central to AEO/AI answers. Google prefers JSON-LD over Microdata/RDFa.
 - **Spot:** grep `application/ld+json`, `schema.org`. Relevant types: `Organization`/`WebSite` (home), `Article`/`BlogPosting`, `Product`+`Offer`, `BreadcrumbList`, `FAQPage`, `LocalBusiness`. Confirm it's in raw HTML, valid JSON, and **matches visible content** (Google penalizes mismatch). SPA risk: JS-injected only.
 - **Fix:** Add appropriate schema, render server-side, validate with the Rich Results Test. Don't mark up content not visible on the page.
@@ -125,7 +125,7 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 ## 9. HTTPS & Security Signals
 - **HTTPS everywhere `[MED]`:** ranking signal; ensure http→https 301.
 - **Mixed content `[MED]`:** HTTPS page loading `http://` assets breaks the padlock / blocks resources. Grep source + built output for `http://` in `src`/`href` (excluding schema/xmlns URIs).
-- **HSTS `[LOW]`:** `Strict-Transport-Security` header — minor.
+- **HSTS `[LOW]`:** `Strict-Transport-Security` header. Minor.
 
 ## 10. Internal Linking & Navigation `[HIGH]` (SPA crawl-path risk)
 - **Why:** Google follows **`<a href>`** in HTML. Navigation via `onClick`+`navigate()`/`router.push` **without an href** is invisible → orphaned pages. The single most common way a fine SPA hides its own pages.
@@ -138,9 +138,9 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 - **Fix:** Responsive layout; content/link parity mobile↔desktop; correct viewport.
 
 ## 12. Core Web Vitals as a signal `[MED]`
-- CWV (LCP, INP replaced FID 2024, CLS) are confirmed (minor) ranking signals; slow/heavy JS also reduces effective crawl budget and delays Wave-2. Depth is in **checks-performance.md** — flag large bundles, unoptimized hero images (LCP), animation CLS, blocking scripts. Fewer/faster resources = more pages crawled.
+- CWV (LCP, INP replaced FID 2024, CLS) are confirmed (minor) ranking signals; slow/heavy JS also reduces effective crawl budget and delays Wave-2. Depth is in **checks-performance.md**, so flag large bundles, unoptimized hero images (LCP), animation CLS, blocking scripts. Fewer/faster resources = more pages crawled.
 
-## 13. hreflang / i18n `[MED — only if multi-language]`
+## 13. hreflang / i18n `[MED (only if multi-language)]`
 - **Spot:** grep `hreflang`. Each version references all others **and itself** (bidirectional), valid `lang-REGION` codes, `x-default`, absolute URLs. Next: `alternates.languages`.
 - **Fix:** Complete reciprocal hreflang per page, in raw HTML/SSR.
 
@@ -148,25 +148,25 @@ For React/Vite/Tailwind/GSAP SPAs, Next.js (SSR/SSG), and static HTML. Each item
 - **Alt text:** image SEO + a11y. Grep `<img` missing `alt`; flag CSS/GSAP background images carrying primary content (no alt/semantics).
 - **Descriptive filenames `[LOW]`:** `hero-red-shoe.webp` > `IMG_2831.jpg`.
 - **Semantic HTML / landmarks:** `<header><nav><main><article><footer>` aid understanding; flag div-soup / missing `<main>`.
-- **Headings:** exactly **one `<h1>`** per page, logical descent — grep and count `<h1` (GSAP heroes often duplicate/omit).
+- **Headings:** exactly **one `<h1>`** per page, logical descent. Grep and count `<h1` (GSAP heroes often duplicate/omit).
 
 ## 15. Framework-Specific Gotchas
 
 **Next.js (usually strong, but check):**
-- **Metadata API `[HIGH]`:** static `metadata` for stable pages, `generateMetadata` for dynamic — both **Server Components only**. Grep `"use client"` components trying to set metadata (won't work). `title.template` in root layout.
-- **Preview/staging noindex leaking to prod `[HIGH]`:** `robots.ts`/metadata gated on `VERCEL_ENV`/`NODE_ENV` — verify prod isn't caught. Grep `index: false`, `noindex`, `VERCEL_ENV`.
+- **Metadata API `[HIGH]`:** static `metadata` for stable pages, `generateMetadata` for dynamic. Both are **Server Components only**. Grep `"use client"` components trying to set metadata (won't work). `title.template` in root layout.
+- **Preview/staging noindex leaking to prod `[HIGH]`:** `robots.ts`/metadata gated on `VERCEL_ENV`/`NODE_ENV`. Verify prod isn't caught. Grep `index: false`, `noindex`, `VERCEL_ENV`.
 - **Sitemap `[MED]`:** `app/sitemap.ts`/`next-sitemap` present, runs at build, covers dynamic routes.
 - **Dynamic routes `[MED]`:** `generateStaticParams`; bad slugs `notFound()` (real 404, not soft-404).
 - **`next/image`/`next/link`** used.
 
-**Vite / CSR SPA (highest-risk — check):**
+**Vite / CSR SPA (highest-risk, so check):**
 - **Per-route head not reaching crawlers `[HIGH]`:** `react-helmet` sets title/meta/canonical/OG **client-side only** → invisible to Wave 1, social, AI. Grep `Helmet`, `HelmetProvider`. Looks fixed in devtools, isn't for crawlers.
 - **No prerender step `[HIGH]`:** check build for `vite-react-ssg`, `vike`, `react-snap` (postbuild), Puppeteer prerender. Absent + Helmet-driven meta = effectively invisible. **The flagship finding for a Vite marketing SPA.**
 - **`dist/index.html` empty shell `[HIGH]`** (2.1).
 - **BrowserRouter + server rewrite + real 404** (2.2, 8.2).
 
-## 16. Emerging: AEO / llms.txt `[LOW–MED]`
-- AI answer engines favor **raw-HTML content + JSON-LD + clean structure** — the same fixes as §2 + §7, so this mostly rides along. `llms.txt` (markdown index at site root) is an emerging, unofficial convention (Google hasn't endorsed it). Check `public/llms.txt`; confirm robots doesn't block AI crawlers (`GPTBot`, `PerplexityBot`, `CCBot`, `Google-Extended`) *if* AI visibility is desired (a business decision). Don't oversell it — primary lever is still real content in HTML + JSON-LD + fast semantic pages.
+## 16. Emerging: AEO / llms.txt `[LOW to MED]`
+- AI answer engines favor **raw-HTML content + JSON-LD + clean structure**, which means the same fixes as §2 + §7, so this mostly rides along. `llms.txt` (markdown index at site root) is an emerging, unofficial convention (Google hasn't endorsed it). Check `public/llms.txt`; confirm robots doesn't block AI crawlers (`GPTBot`, `PerplexityBot`, `CCBot`, `Google-Extended`) *if* AI visibility is desired (a business decision). Don't oversell it, because the primary lever is still real content in HTML + JSON-LD + fast semantic pages.
 
 ## 17. Grep Cheat-Sheet + Runtime Confirmations
 

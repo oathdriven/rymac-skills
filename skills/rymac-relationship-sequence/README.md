@@ -1,6 +1,6 @@
 # rymac-relationship-sequence
 
-> Writes the 10-email sequence that turns a fresh opt-in into a trained reader: E1 delivers the promised thing instantly, E2 introduces you, E3-E10 land one idea and one link each — and nobody gets pitched before email 9.
+> Writes the 10-email sequence that turns a fresh opt-in into a trained reader: E1 delivers the promised thing instantly, E2 introduces you, E3-E10 land one idea and one link each, and nobody gets pitched before email 9.
 
 A drop-in [Claude Code](https://docs.claude.com/en/docs/claude-code) skill from the **[RyMac Skills](../../README.md)** pack.
 
@@ -21,7 +21,7 @@ Writes and wires the post-capture sequence whose job is training, not selling: t
 
 Copy this entire `rymac-relationship-sequence` folder into your Claude Code skills directory:
 
-- **Global** (available in every project) — recommended:
+- **Global** (available in every project) (recommended):
   - macOS / Linux: `~/.claude/skills/rymac-relationship-sequence/`
   - Windows: `C:\Users\<you>\.claude\skills\rymac-relationship-sequence\`
 - **One project only:** `<your-project>/.claude/skills/rymac-relationship-sequence/`

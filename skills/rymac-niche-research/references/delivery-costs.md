@@ -1,4 +1,4 @@
-# Delivery cost card — what it costs YOU to serve one client
+# Delivery cost card: what it costs YOU to serve one client
 
 The mirror of the affordability question. One section of the report asks
 whether the niche can pay your price. This file is what lets the next
