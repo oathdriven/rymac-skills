@@ -60,7 +60,7 @@ Copy-Item "$d\rymac-*" "$env:USERPROFILE\.claude\skills\" -Recurse -Force
 Remove-Item $d -Recurse -Force
 ```
 
-Restart Claude Code. All fourteen skills should be listed.
+Restart Claude Code. All 14 skills should be listed.
 
 ## Updating
 

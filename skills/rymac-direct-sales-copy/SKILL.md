@@ -1,7 +1,7 @@
 ---
 name: rymac-direct-sales-copy
 description: Writes direct-response P.A.S. (Problem-Agitate-Solution) sales letters in the RyMac voice, in the Dan Kennedy direct-letter tradition, modeled on the proven Sierra-6 letter. A personal letter to one reader with self-identification pain bullets, "you're not alone" normalization, cinematic agitation, an I-was-you origin story, a named-mechanism reveal, imagine future-pacing, and a P.S. close, formatted for skimmers (bold/underline paths). Use when the user asks to "write a sales letter", "write the letter", "P.A.S. letter", "direct sales letter", "Dan Kennedy letter", "pain-agitate-solution copy", says "set up my sales letter voice profile", or needs the letter section of a sales page. Make sure to use this skill whenever long-form persuasive letter copy is being written, rewritten, or critiqued.
-argument-hint: [offer/brand + audience, e.g. "closectl letter to solo devs"]
+argument-hint: [offer/brand + audience, e.g. "OwnerActual letter to small business owners"]
 ---
 
 # RyMac Direct Sales Copy: The P.A.S. Letter

@@ -41,7 +41,7 @@ Claude will work the spine, nail the headline, build the hero and P.A.S. engine,
 - `SKILL.md`: the instructions Claude loads
 - `references/section-playbook.md`: the job, copy anatomy, and a template for every section (hero through final CTA)
 - `references/conversion-principles.md`: the page-level rules (value equation, one villain, the refrain, risk reversal, CTA patterns)
-- `references/case-studies.md`: three live pages mapped onto this exact skeleton, same bones different clothes
+- `references/case-studies.md`: three real pages mapped onto this exact skeleton, same bones different clothes
 
 ## Pairs well with
 

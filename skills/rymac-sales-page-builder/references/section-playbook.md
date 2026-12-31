@@ -56,12 +56,12 @@ Optional thin bar above or in the hero that names exactly who this is for. Disqu
 **Pick the form by buyer:**
 - **Sales letter** - emotional/story buyer. Structure: pain checklist -> dream contrast -> agitate + name the villain -> founder origin story with a quantified win -> turn to the solution -> future-pace -> P.S. close. (Sierra-6.) Use the `rymac-direct-sales-copy` skill to write it (the full 23-beat P.A.S. framework). **Presentation as a pattern interrupt:** render the letter as a physical PIECE OF PAPER popping off the page - a warm-white sheet with a drop shadow, BLACK ink, a "From the desk of: [Name]" + "Date:" letterhead, red X's on the pain bullets and green checks on the outcome bullets, a serif-italic signature, and classic blue hyperlinks. On a slick dark page this reads as a real, no-shit letter someone wrote you, and the pattern break itself pulls the eye in. Copy stays verbatim; only the presentation changes.
 - **Calculator** - numbers/ROI buyer. They input their own figures; it outputs their own pain as one big number; that number transitions to the solution. (Allodra.) Make presets real (running costs, not sticker prices) so the number is defensible.
-- **Free demo / experience** - experiential product. Let them use the real thing free, in-page, no signup, so they feel the gap themselves - while you capture the lead. (closectl.)
+- **Free demo / experience** - experiential product. Let them use the real thing free, in-page, no signup, so they feel the gap themselves - while you capture the lead. (The sales practice app.)
 **Rule:** whichever form, it ends by pivoting from pain to the mechanism, and it captures a lead (a submitted number, an email for the report, a phone number for the call).
 
 ## 3. Mechanism
 **Job:** show or teach HOW it works so the promise is believable. Belief is the product here. Often you give away real value (the framework, the math, the "3 Laws") - generosity builds trust and micro-commitments.
-**Forms:** a data-backed principle set (Sierra-6 "3 Laws"), the ownership math/report (Allodra), the actual method given free (closectl board + framework). Teach enough that they think "this could work for me," not so much that there is no reason to buy.
+**Forms:** a data-backed principle set (Sierra-6 "3 Laws"), the ownership math/report (Allodra), the actual method given free (the sales practice app's call board + framework). Teach enough that they think "this could work for me," not so much that there is no reason to buy.
 
 ## 4. Value stack
 **Job:** name every piece, dollar-anchor it, tie each to a pain removed, total it, make the total dwarf the price.

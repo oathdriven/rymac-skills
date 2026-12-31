@@ -11,7 +11,7 @@ Build a sales or landing page that converts, using one repeatable skeleton. The 
 Load these on demand (one level deep):
 - `${CLAUDE_SKILL_DIR}/references/section-playbook.md` - the job, copy anatomy, and a template for every section (hero through final CTA).
 - `${CLAUDE_SKILL_DIR}/references/conversion-principles.md` - the page-level rules that make copy convert (value equation, one villain, the refrain, micro-yes, risk reversal, honesty, CTA patterns).
-- `${CLAUDE_SKILL_DIR}/references/case-studies.md` - three live pages (Allodra, Sierra-6, closectl) mapped onto this exact skeleton. Read this to see "same bones, different clothes."
+- `${CLAUDE_SKILL_DIR}/references/case-studies.md` - three real pages (Allodra, Sierra-6, and a sales practice app I retired) mapped onto this exact skeleton. Read this to see "same bones, different clothes."
 
 ## The one insight
 
@@ -24,7 +24,7 @@ Every page is the same skeleton:
                  The FORM varies, the FUNCTION is constant:
                    - a written P.A.S. sales letter        (Sierra-6)
                    - an interactive calculator that shows them their own pain (Allodra)
-                   - a free experience of the product that makes them feel the gap (closectl)
+                   - a free experience of the product that makes them feel the gap (the sales practice app)
 3. MECHANISM     show or teach HOW it works so the promise is believable.
                  Often you GIVE AWAY real value here. Belief is the goal.
 4. VALUE STACK   name every piece, dollar-anchor it, tie each to a pain removed,
@@ -53,7 +53,7 @@ Do not reinvent the structure per project. Reinvent only the PAS engine and the 
 |---|---|---|---|
 | **Book a free call** (high ticket, price set on the call) | Least. The VSL + PAS earn the call; the FAQ supports it. | Short, ~3 sections | Allodra ($900+, price made on the call) |
 | **Gated deal** (price shown but you must call to qualify) | Medium. Price + scarcity + a "get to know each other" call gate. | Medium | Sierra-6 ($100/mo for the next 10 veterans) |
-| **Card on the page** (buy now, no call) | Most. The full sales framework, objection handling built in. | Long, all 8 sections | closectl ($49/mo, buy on the page) |
+| **Card on the page** (buy now, no call) | Most. The full sales framework, objection handling built in. | Long, all 8 sections | the sales practice app ($49/mo, buy on the page) |
 
 Two hard rules that fall out of this:
 - **Selling anything over ~$500: ask for a quick call first, not the card.** People buy big things from people. Write "book a quick call," never "book a zoom demo" (a demo sounds like work and like a pitch).

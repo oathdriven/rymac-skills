@@ -1,17 +1,17 @@
 # Case studies: the same skeleton, three offers
 
-Three live pages built on the identical skeleton. Read this to internalize that the **bones never change - only the PAS engine and the clothes do.** The strongest proof that the pattern is real: these three sell wildly different things (a $900 one-time CRM, a $100/mo veteran sales system, a $49/mo sales-practice app) to wildly different buyers, and the section order is the same.
+Three real pages built on the identical skeleton. Read this to internalize that the **bones never change - only the PAS engine and the clothes do.** The strongest proof that the pattern is real: these three sell wildly different things (a $900 one-time CRM, a $100/mo veteran sales system, a $49/mo sales-practice app) to wildly different buyers, and the section order is the same.
 
 ## Contents
 - [The skeleton, side by side](#the-skeleton-side-by-side)
 - [Allodra - PAS engine = a calculator](#allodra)
 - [Sierra-6 - PAS engine = a sales letter](#sierra-6)
-- [closectl - PAS engine = a free demo](#closectl)
+- [The sales practice app - PAS engine = a free demo](#the-sales-practice-app)
 - [What is constant vs what changes](#constant-vs-changes)
 
 ## The skeleton, side by side
 
-| Skeleton step | Allodra (allodra.ai) | Sierra-6 (sierra6ai.com) | closectl (closectl.com) |
+| Skeleton step | Allodra (allodra.ai) | Sierra-6 (sierra6ai.com) | The sales practice app (retired) |
 |---|---|---|---|
 | **(qualifier)** | (charter/scarcity framing) | "Only for veteran-owned home-service owners" | (none - the tier tabs self-select) |
 | **1. Hero** | earns scroll · "Your CRM isn't Software. It's a Landlord." · CTA Apply | earns scroll · "Book 4x More Estimates in 48 Hours" · CTA Book a call | earns scroll · "Practice the sales call you keep avoiding." · CTA Practice free |
@@ -53,7 +53,7 @@ Note the two shared signatures: the **"What's On Your Mind?" FAQ** and the **"pa
 - **Then a calculator** quantifies the speed-to-lead loss in dollars (a second PAS beat).
 - **Value stack -> anchor-then-reveal:** offer stack items priced $100-$1,000/mo each, total "$7,500 + $2,500/mo" struck against **$100/mo** for the next 10 veterans, wrapped in the bold **"You and Me Guarantee"** (if my first 30 days doesn't beat your last 30, I pay you $250 + donate $250).
 
-## closectl
+## The sales practice app
 **Offer:** an AI-prospect sales-practice app ($49/mo). **Buyer:** builders/reps terrified to pick up the phone. **Traffic:** cold/paid.
 
 - **Hero earns the click.** "Practice the sales call you keep avoiding." Villain = the freeze. Sub = the mechanism ("an AI prospect calls your real phone... without burning a single lead").

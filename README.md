@@ -153,10 +153,12 @@ appreciated but not required.
 ## Connect
 
 Built by **RyMac**. If these help you close deals or ship faster, I'd love to hear
-about it: **[my free Skool community is here](https://www.skool.com/buildmarketclose/about)**
+about it.
 
+- 🎓 I teach how I build, market & close in my Skool: **[Build Market Close](https://www.skool.com/buildmarketclose/about)**
 - ▶️ I do live builds and explanations on my **[YouTube](https://youtube.com/@rymachq?sub_confirmation=1)**
 - 📁 Get your free ICM Folder System: **[FilesnFolders.com](https://filesnfolders.com)**
-- 🧰 Free sales and marketing software: **[buildmarketclose.com](https://buildmarketclose.com)**
+- 🗂️ See my journey and get your free folder: **[buildmarketclose.com](https://buildmarketclose.com)**
+- 🖥️ OwnerActual™, the AI command center built to grow your business: **[owneractual.com](https://owneractual.com)**
+- 📞 Book a 30 minute call with me: **[theonlyrymac.com](https://theonlyrymac.com)**
 - 💼 **LinkedIn**: [in/theonlyrymac](https://www.linkedin.com/in/theonlyrymac/)
-- 🔗 **Everything else**: [theonlyrymac.com](https://theonlyrymac.com)
