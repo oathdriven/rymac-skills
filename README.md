@@ -35,6 +35,7 @@ own README with triggers and an example.
 | [rymac-sales-page-builder](./skills/rymac-sales-page-builder) | Builds a full high-converting sales page / funnel: headline first, then a pain-agitate-solution engine, mechanism, value stack, proof, pricing, FAQ, CTA. **Orchestrates the copy skills below.** |
 | [rymac-headline-copywriting](./skills/rymac-headline-copywriting) | Headlines, hero sections, and CTAs using a pain + dream-outcome formula, awareness-stage diagnosis, and a SaaS swipe file. |
 | [rymac-direct-sales-copy](./skills/rymac-direct-sales-copy) | Direct-response P.A.S. (Problem-Agitate-Solution) sales letters in the Dan Kennedy tradition, a personal letter to one reader. |
+| [rymac-bullets](./skills/rymac-bullets) | Turns any list into benefit bullets: "Thing, so that you get this result". For sales pages, emails, posts, and what's inside lists. |
 | [rymac-paid-traffic-landing-page](./skills/rymac-paid-traffic-landing-page) | Single-screen, one-decision landing pages for paid ad traffic (Meta/Google/YouTube), message-matched to the ad, one CTA, nothing that leaks. |
 
 ### 🎬 Video scripts
@@ -151,7 +152,7 @@ appreciated but not required.
 
 ## Connect
 
-Built by **RyMac**. If these help you close deals or ship faster, I'd love to here
+Built by **RyMac**. If these help you close deals or ship faster, I'd love to hear
 about it: **[my free Skool community is here](https://www.skool.com/buildmarketclose/about)**
 
 - ▶️ I do live builds and explanations on my **[YouTube](https://youtube.com/@rymachq?sub_confirmation=1)**
